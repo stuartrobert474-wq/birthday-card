@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday — Animation Card</title>
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#0b1220;
+      --accent:#ff6b6b;
+      --accent2:#ffd166;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial;background:linear-gradient(180deg,#071124 0%, #081827 50%, #0d1b2a 100%);color:#fff}
+    .stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+    .card{width:940px;max-width:96vw;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:18px;padding:28px;box-shadow:0 12px 40px rgba(2,6,23,0.7);position:relative;overflow:hidden}
+    header{display:flex;align-items:center;gap:18px}
+    .avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff9a9e);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    h1{margin:0;font-size:28px}
+    h2{margin:4px 0 0 0;font-weight:500;opacity:0.9;font-size:20px}
+    p.lead{margin:4px 0 0 0;opacity:0.9}
+    .content{display:flex;gap:18px;margin-top:18px}
+    .left{flex:1;padding:12px}
+    .right{width:360px;max-width:40%;min-width:240px;padding:12px}
+    .wish-box{background:var(--glass);border-radius:12px;padding:18px;backdrop-filter: blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+    .typewriter{font-weight:600;font-size:20px;line-height:1.4;min-height:72px}
+    .buttons{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+    .btn{cursor:pointer;padding:10px 12px;border-radius:10px;border:none;font-weight:700}
+    .btn.play{background:linear-gradient(90deg,var(--accent),#ff9a9e);color:#fff}
+    .btn.stop{background:linear-gradient(90deg,#6bc1ff,#7ef2d6);color:#021124}
+    /* balloons */
+    .balloon{position:absolute;bottom:-220px;width:84px;height:110px;border-radius:50% 50% 46% 46%;transform-origin:center bottom;animation: floatUp linear infinite;opacity:0.95}
+    .balloon::after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:-32px;width:2px;height:36px;background:linear-gradient(180deg,#3b3b3b,rgba(0,0,0,0.2));}
+    .b1{left:10%;background:radial-gradient(circle at 30% 25%, #fff6a8, var(--accent2));animation-duration:10s}
+    .b2{left:25%;background:radial-gradient(circle at 30% 28%, #ffdede, #ff7b9c);animation-duration:12s;animation-delay:1.2s}
+    .b3{left:45%;background:radial-gradient(circle at 30% 28%, #c9ffd6, #60d39b);animation-duration:11s;animation-delay:0.8s}
+    .b4{left:70%;background:radial-gradient(circle at 30% 28%, #d7e8ff, #6bb8ff);animation-duration:13s;animation-delay:0.5s}
+    .b5{left:85%;background:radial-gradient(circle at 30% 28%, #fdf3d6,#ffd166);animation-duration:9s;animation-delay:1.8s}
+    @keyframes floatUp{0%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-48vh) rotate(6deg)}100%{transform:translateY(-96vh) rotate(-6deg)}}
+    canvas.confetti{position:absolute;inset:0;pointer-events:none}
+    .confetti-btn{position:absolute;right:18px;bottom:18px;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,#ffd166,#ff6b6b);border:none;font-weight:800;cursor:pointer}
+    .cake{display:flex;align-items:center;justify-content:center;flex-direction:column;margin-top:12px}
+    .cake .plate{width:220px;height:120px;background:#fff1;border-radius:20px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative}
+    .candle{width:10px;height:32px;background:#fefefe;border-radius:3px;position:relative;margin-top:-12px}
+    .flame{width:10px;height:14px;border-radius:50%;position:absolute;top:-12px;left:50%;transform:translateX(-50%);animation:flicker 900ms infinite}
+    .flame-inner{width:6px;height:8px;border-radius:50%;position:absolute;left:50%;transform:translateX(-50%);top:2px}
+    .flame{background:linear-gradient(180deg,#ffdca8,#ffae34)}
+    .flame-inner{background:linear-gradient(180deg,#fff39e,#ff6b6b)}
+    @keyframes flicker{0%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(0.86)}100%{transform:translateX(-50%) scale(1)} }
+    @media (max-width:760px){.right{display:none}.card{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="card" role="region" aria-label="Birthday card">
+
+      <canvas class="confetti" id="confettiCanvas"></canvas>
+
+      <div class="balloon b1"></div>
+      <div class="balloon b2"></div>
+      <div class="balloon b3"></div>
+      <div class="balloon b4"></div>
+      <div class="balloon b5"></div>
+
+      <header>
+        <div class="avatar" id="avatarTxt">F</div>
+        <div>
+          <h1 id="title">Happy Birthday, Fatin Noor</h1>
+          <h2>the prettiest chapter of my life so far</h2>
+          <p class="lead">Tumar jonno ekta small surprise — click play and enjoy ✨</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="left">
+          <div class="wish-box">
+            <div class="typewriter" id="typewriter"></div>
+
+            <!-- local audio: make sure the MP3 file (exact filename) is in the same folder as this HTML -->
+            <audio id="bgSong" src="Ali_Gatie_-_it_s_you_abudy_cover_(mp3.pm).mp3"></audio>
+
+            <div class="buttons">
+              <button class="btn play" id="playBtn">Play: It's You</button>
+              <button class="btn stop" id="stopBtn">Stop</button>
+              <button class="btn" id="downloadBtn" style="background:#222;border:1px solid rgba(255,255,255,0.05)">Download HTML</button>
+            </div>
+          </div>
+
+          <div class="cake">
+            <div class="plate">
+              <svg width="160" height="80" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="18" y="20" width="124" height="36" rx="10" fill="#ffdede"/>
+                <rect x="36" y="6" width="88" height="30" rx="8" fill="#fff" opacity="0.85"/>
+                <rect x="74" y="-2" width="12" height="20" rx="3" fill="#ff7b9c"/>
+              </svg>
+              <div class="candle" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);">
+                <div class="flame"></div>
+                <div class="flame-inner"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="right">
+          <div class="wish-box" id="surpriseBox">
+            <h3 style="margin-top:0">Surprise for You</h3>
+            <button id="surpriseBtn" style="margin-top:6px;padding:8px 12px;border:none;border-radius:8px;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#ffd166,#ff6b6b);">Tap to Reveal 💛</button>
+            <div id="surpriseMsg" style="margin-top:12px;display:none;opacity:0;transition:0.4s;">
+              <p style="margin:0 0 6px 0; font-weight:600">Fatin Noor, you’re unbelievably cute.</p>
+              <p style="margin:0 0 6px 0;">The kind of cute that stays in mind all day.</p>
+              <p style="margin:0 0 6px 0;">Your smile? Pure sunshine.</p>
+              <p style="margin:0;">You’re simply precious.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <button class="confetti-btn" id="burstBtn">Burst 🎉</button>
+    </div>
+  </div>
+
+  <script>
+    // TYPEWRITER (keeps running)
+    const messages = [
+      'You have this calm, soft presence that makes everything feel better.',
+      'Fatin Noor, you’re truly special.',
+      'You make the world feel lighter just by being in it.'
+    ];
+    const typeEl = document.getElementById('typewriter');
+    let mi=0, ci=0, forward=true, tt=null;
+    function tick(){
+      const msg = messages[mi];
+      if(forward){ ci++; typeEl.textContent = msg.slice(0,ci); if(ci>=msg.length){ forward=false; tt=setTimeout(tick,1400); return; } }
+      else { ci--; typeEl.textContent = msg.slice(0,ci); if(ci<=0){ forward=true; mi=(mi+1)%messages.length; } }
+      tt = setTimeout(tick, forward ? 55 : 22);
+    }
+    tick();
+
+    // SURPRISE
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const surpriseMsg = document.getElementById('surpriseMsg');
+    surpriseBtn?.addEventListener('click', ()=>{
+      surpriseMsg.style.display = 'block';
+      setTimeout(()=> surpriseMsg.style.opacity = '1', 20);
+      surpriseBtn.textContent = 'Revealed 💛';
+      surpriseBtn.disabled = true;
+      burst(innerWidth/2, innerHeight/2, 120);
+    });
+
+    // CONFETTI CANVAS
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let W=canvas.width=innerWidth, H=canvas.height=innerHeight;
+    window.addEventListener('resize', ()=>{ W=canvas.width=innerWidth; H=canvas.height=innerHeight; });
+    function random(min,max){ return Math.random()*(max-min)+min; }
+    class Particle {
+      constructor(x,y){
+        this.x=x; this.y=y; this.w=random(6,12); this.h=random(8,14);
+        this.vx=random(-4,4); this.vy=random(-10,-3); this.gravity=0.14;
+        this.angle=random(0,Math.PI*2); this.spin=random(-0.2,0.2);
+        this.color=['#ffd166','#ff6b6b','#6bc1ff','#8affc1','#d7e8ff'][Math.floor(random(0,5))];
+      }
+      update(){ this.vy+=this.gravity; this.x+=this.vx; this.y+=this.vy; this.angle+=this.spin; }
+      draw(ctx){ ctx.save(); ctx.translate(this.x,this.y); ctx.rotate(this.angle); ctx.fillStyle=this.color; ctx.fillRect(-this.w/2,-this.h/2,this.w,this.h); ctx.restore(); }
+    }
+    let particles=[];
+    function burst(x,y,count=80){ for(let i=0;i<count;i++) particles.push(new Particle(x,y)); }
+    function loop(){ ctx.clearRect(0,0,W,H); for(let i=particles.length-1;i>=0;i--){ const p=particles[i]; p.update(); p.draw(ctx); if(p.y>H+60 || p.x<-60 || p.x>W+60) particles.splice(i,1); } requestAnimationFrame(loop); }
+    loop();
+    document.getElementById('burstBtn').addEventListener('click', ()=> burst(innerWidth/2, innerHeight/3, 120));
+    setInterval(()=> burst(random(60, W-60), random(H/3, H-50), Math.floor(random(10,26))), 3000);
+
+    // AUDIO (local MP3)
+    const audioEl = document.getElementById('bgSong');
+    const playBtn = document.getElementById('playBtn');
+    const stopBtn = document.getElementById('stopBtn');
+
+    // Play: start audio and update UI
+    playBtn.addEventListener('click', async ()=>{
+      try {
+        await audioEl.play();
+        playBtn.textContent = "Playing: It's You";
+        playBtn.disabled = true;
+      } catch(e){
+        // autoplay might be blocked — inform user to tap the audio element
+        alert('Browser blocked autoplay. Please tap Play again or interact with the page.');
+      }
+    });
+
+    // Stop: pause and reset
+    stopBtn.addEventListener('click', ()=>{
+      try { audioEl.pause(); audioEl.currentTime = 0; } catch(e){}
+      playBtn.disabled = false;
+      playBtn.textContent = "Play: It's You";
+      stopBtn.textContent = 'Stopped';
+      setTimeout(()=> stopBtn.textContent = 'Stop', 900);
+    });
+
+    // DOWNLOAD (exports current HTML; note: MP3 file is NOT embedded — keep MP3 in same folder)
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      // Prepare HTML text: we include the same audio src filename
+      const doc = '<!doctype html>\\n' + document.documentElement.outerHTML;
+      const blob = new Blob([doc], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'birthday_card_fixed.html';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      alert('Downloaded HTML. Make sure the MP3 file (Ali_Gatie_-_it_s_you_abudy_cover_(mp3.pm).mp3) is in the same folder as this HTML file.');
+    });
+
+    // Avatar initial sync
+    const titleEl = document.getElementById('title');
+    const avatar = document.getElementById('avatarTxt');
+    function syncAvatar(){ const t = titleEl.textContent.trim(); avatar.textContent = t ? t[0].toUpperCase() : 'F' }
+    syncAvatar();
+
+    // header click big confetti
+    document.querySelector('header').addEventListener('click', ()=> burst(innerWidth/2, innerHeight/2, 200));
+
+    // touchstart warmup for mobile audio
+    window.addEventListener('touchstart', ()=>{}, {once:true});
+  </script>
+</body>
+</html>
